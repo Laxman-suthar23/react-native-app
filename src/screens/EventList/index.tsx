@@ -5,15 +5,14 @@ import { mockEvents } from '@/src/services/mockEvents';
 import { useEventListViewModel } from '@/src/viewModel/EventListViewModel';
 import { useRouter } from 'expo-router';
 import React, { useEffect } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Category from '../../components/Category';
 import { EventCard } from '../../components/EventCard';
 import { styles } from './style';
 
-
 export const EventListScreen = () => {
-    const router = useRouter()
+    const router = useRouter();
     const {
         search,
         setSearch,
@@ -27,39 +26,79 @@ export const EventListScreen = () => {
     );
 
     useEffect(() => {
-        console.log(filteredEvents)
-    }, [])
+        console.log(filteredEvents);
+    }, []);
+
     return (
         <SafeAreaView style={styles.container} edges={['top']}>
             <CartHeader isCartButton={true} />
-            <View style={styles.pageView}>
-                <SearchBar placeholder="Search" value={search} onChangeText={setSearch} />
+            <ScrollView
+                style={styles.pageView}
+                showsVerticalScrollIndicator={false}
+                nestedScrollEnabled={true}
+            >
+                <View style={styles.headerSection}>
+                    <Text style={styles.welcomeText}>Discover</Text>
+                    <Text style={styles.headerTitle}>Amazing Events</Text>
+                </View>
 
-                <FlatList
-                    data={categories}
-                    horizontal={true}
-                    showsHorizontalScrollIndicator={false}
-                    renderItem={({ item }: any) => <Category title={item?.name} onPress={() => setSelectedCategory(item?.name)} isSelected={selectedCategory == item?.name} />}
-                    contentContainerStyle={{ paddingVertical: 15 }}
+                <View style={styles.searchSection}>
+                    <SearchBar
+                        placeholder="Search events..."
+                        value={search}
+                        onChangeText={setSearch}
+                    />
+                </View>
 
-                />
+                <View style={styles.categoriesSection}>
+                    <Text style={styles.sectionTitle}>Categories</Text>
+                    <FlatList
+                        data={categories}
+                        horizontal={true}
+                        showsHorizontalScrollIndicator={false}
+                        renderItem={({ item }: any) => (
+                            <Category
+                                title={item?.name}
+                                onPress={() => setSelectedCategory(item?.name)}
+                                isSelected={selectedCategory === item?.name}
+                            />
+                        )}
+                        contentContainerStyle={styles.categoriesList}
+                        scrollEnabled={true}
+                    />
+                </View>
 
+                <View style={styles.eventsSection}>
+                    <View style={styles.eventsSectionHeader}>
+                        <Text style={styles.sectionTitle}>
+                            {selectedCategory === 'All' ? 'All Events' : selectedCategory}
+                        </Text>
+                        <Text style={styles.eventCount}>
+                            {filteredEvents.length} {filteredEvents.length === 1 ? 'event' : 'events'}
+                        </Text>
+                    </View>
 
-                <FlatList
-                    data={filteredEvents}
-                    keyExtractor={item => `${item.id}`}
-                    showsVerticalScrollIndicator={false}
-                    renderItem={({ item }) => (
-                        <EventCard
-                            event={item}
-                            onPress={() => {
-                                router.push(`/event/${item.id}`)
-                            }
-                            }
-                        />
+                    {filteredEvents.length === 0 ? (
+                        <View style={styles.emptyState}>
+                            <Text style={styles.emptyIcon}>🎫</Text>
+                            <Text style={styles.emptyTitle}>No events found</Text>
+                            <Text style={styles.emptySubtitle}>
+                                Try adjusting your search or category filter
+                            </Text>
+                        </View>
+                    ) : (
+                        <View>
+                            {filteredEvents.map((item) => (
+                                <EventCard
+                                    key={item.id}
+                                    event={item}
+                                    onPress={() => router.push(`/event/${item.id}`)}
+                                />
+                            ))}
+                        </View>
                     )}
-                />
-            </View>
+                </View>
+            </ScrollView>
         </SafeAreaView>
     );
 };

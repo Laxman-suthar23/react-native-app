@@ -21,8 +21,6 @@ export const useEventListViewModel = (events: EventModel[], mockCategories: IEve
         });
     }, [events, search, selectedCategory]);
 
-
-
     return {
         search,
         setSearch,

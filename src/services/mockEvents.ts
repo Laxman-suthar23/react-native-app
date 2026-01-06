@@ -1,6 +1,5 @@
 import { EventModel } from "../model/EventModel";
 
-
 export const mockEvents: EventModel[] = [
     {
         "id": "1",
@@ -259,20 +258,6 @@ export const mockEvents: EventModel[] = [
         "availableSeats": 50
     },
     {
-        "id": "19",
-        "title": "Nature Trek Meetup",
-        "description": "Guided trek through scenic trails.",
-        "category": "Outdoor",
-        "date": "2026-01-31",
-        "time": "07:00 AM",
-        "location": "Lonavala, India",
-        "price": 999,
-        "currency": "INR",
-        "image": "https://images.unsplash.com/photo-1500534314209-a26db0f5c74c?auto=format&fit=crop&w=800&q=80",
-        "organizer": "Trek India",
-        "availableSeats": 60
-    },
-    {
         "id": "20",
         "title": "Creative Writing Workshop",
         "description": "Improve storytelling and writing skills.",
@@ -313,20 +298,6 @@ export const mockEvents: EventModel[] = [
         "image": "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=80",
         "organizer": "Play Zone",
         "availableSeats": 40
-    },
-    {
-        "id": "23",
-        "title": "Startup Networking Night",
-        "description": "Network with founders and professionals.",
-        "category": "Social",
-        "date": "2026-02-04",
-        "time": "07:00 PM",
-        "location": "Hyderabad, India",
-        "price": 499,
-        "currency": "INR",
-        "image": "https://images.unsplash.com/photo-1515169067865-5387ec356754?auto=format&fit=crop&w=800&q=80",
-        "organizer": "Biz Connect",
-        "availableSeats": 100
     },
     {
         "id": "24",

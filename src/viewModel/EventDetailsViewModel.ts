@@ -4,7 +4,6 @@ import { EventModel } from '../model/EventModel';
 import { mockEvents } from '../services/mockEvents';
 import { useCartViewModel } from './CartViewModel';
 
-
 export const useEventDetailsViewModel = () => {
     const { addToCart, removeFromCart } = useContext(CartContext);
     const { cart } = useCartViewModel();

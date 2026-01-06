@@ -1,50 +1,103 @@
 import React from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
-import Button from './Button';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export const CartItem = ({ item, onRemove }: any) => (
     <View style={styles.container}>
-        <View style={styles.ImageWrapper}>
-            <Image
-                source={{ uri: item?.image }}
-                style={{ width: '100%', height: 180 }}
-                resizeMode="cover"
-            />
-        </View>
-        <View style={styles.textWrapper}>
-            <Text style={styles.title}>{item?.title}</Text>
-            <Text style={styles.discription}>{item?.description}</Text>
-            <Button title="Remove" onPress={onRemove} />
+        <View style={styles.contentWrapper}>
+            <View style={styles.imageWrapper}>
+                <Image
+                    source={{ uri: item?.image }}
+                    style={styles.image}
+                    resizeMode="cover"
+                />
+            </View>
+            <View style={styles.detailsWrapper}>
+                <Text style={styles.title} numberOfLines={2}>
+                    {item?.title}
+                </Text>
+                <Text style={styles.description} numberOfLines={2}>
+                    {item?.description}
+                </Text>
+                <View style={styles.bottomRow}>
+                    <Text style={styles.price}>₹{item?.price}</Text>
+                    <TouchableOpacity
+                        style={styles.removeButton}
+                        onPress={onRemove}
+                        activeOpacity={0.7}
+                    >
+                        <Text style={styles.removeButtonText}>Remove</Text>
+                    </TouchableOpacity>
+                </View>
+            </View>
         </View>
     </View>
 );
 
 const styles = StyleSheet.create({
     container: {
-        width: "100%",
-        borderRadius: 10,
-        borderColor: "#c1c1c1",
-        borderWidth: 0.5,
-        marginVertical: 10
+        backgroundColor: '#ffffff',
+        borderRadius: 12,
+        marginBottom: 16,
+        shadowColor: '#000',
+        shadowOffset: {
+            width: 0,
+            height: 2,
+        },
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
+        elevation: 3,
     },
-    ImageWrapper: {
+    contentWrapper: {
+        flexDirection: 'row',
+        padding: 12,
+    },
+    imageWrapper: {
         borderRadius: 10,
         overflow: 'hidden',
-        height: 180,
-        width: '100%',
-
+        width: 100,
+        height: 100,
+        backgroundColor: '#f5f5f5',
     },
-    textWrapper: {
-        padding: 10
+    image: {
+        width: '100%',
+        height: '100%',
+    },
+    detailsWrapper: {
+        flex: 1,
+        marginLeft: 12,
+        justifyContent: 'space-between',
     },
     title: {
-        color: "#000000",
-        fontSize: 14,
-        fontWeight: '500'
+        color: '#1a1a1a',
+        fontSize: 16,
+        fontWeight: '600',
+        marginBottom: 4,
     },
-    discription: {
-        fontSize: 12,
-        color: "#1e1e1e",
-        marginBottom: 15
-    }
-})
+    description: {
+        fontSize: 13,
+        color: '#666666',
+        lineHeight: 18,
+        marginBottom: 8,
+    },
+    bottomRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+    price: {
+        fontSize: 18,
+        fontWeight: '700',
+        color: '#2d3436',
+    },
+    removeButton: {
+        backgroundColor: '#ff3b30',
+        paddingHorizontal: 16,
+        paddingVertical: 8,
+        borderRadius: 8,
+    },
+    removeButtonText: {
+        color: '#ffffff',
+        fontSize: 14,
+        fontWeight: '600',
+    },
+});
