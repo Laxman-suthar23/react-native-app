@@ -17,8 +17,7 @@ Ensure you have the following installed:
 
 1. Clone the repository:
    ```bash
-   git clone <your-repo-url>
-   cd event-handling-project
+   git clone https://github.com/Laxman-suthar23/react-native-app
 
 2. Install all dependencies:
 
